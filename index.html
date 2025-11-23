@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Πορτογαλία</title>
+  </head>
+  <body>
+    <h1>Γεια σας κυρια Σταματιάδου! Τι κάνετε;</h1>
+
+    <!-- Can we make it so her answer goes to my email? -->
+
+    <form id="feedback-form" onsubmit="return false;">
+      <label for="answer">Επιλογή απάντησης:</label>
+      <select id="answer" name="answer">
+        <option value="very-good">Πολύ καλά</option>
+        <option value="medium">Μέτρια</option>
+        <option value="not-good">Καθόλου καλά</option>
+      </select>
+
+      <div style="margin-top: 8px">
+        <button type="button" id="show-response">
+          Πατήστε με αφού επιλέξετε μια απάντηση
+        </button>
+      </div>
+
+      <p
+        id="response-text"
+        style="margin-top: 10px; margin-bottom: 100px; font-weight: bold"
+      ></p>
+    </form>
+
+    <script>
+      (function () {
+        var btn = document.getElementById("show-response");
+        if (btn) {
+          btn.addEventListener("click", function () {
+            var sel = document.getElementById("answer");
+            var out =
+              document.getElementById("response-text");
+            if (!sel || !out) return;
+            var v = sel.value;
+            var msg = "";
+            if (v === "very-good") msg = "Τέλεια, ορίστε η εργασία του μάνου και εμένα";
+            else if (v === "medium") msg = "Γιατί; Είσται καλά; Oρίστε η εργασία του μάνου και εμένα";
+            else if (v === "not-good")
+              msg = "Γιατί; Είσται καλά; Oρίστε η εργασία του μάνου και εμένα";
+            out.textContent = msg;
+
+            var imgs = document.querySelectorAll("img");
+            imgs.forEach(function (image) {
+              image.style.display = "block";
+            });
+          });
+        }
+      })();
+    </script>
+
+    <img src="1.png" alt="Image 1" style="display: none" />
+    <img src="2.png" alt="Image 2" style="display: none" />
+    <img src="3.png" alt="Image 3" style="display: none" />
+    <img src="4.png" alt="Image 4" style="display: none" />
+    <img src="5.png" alt="Image 5" style="display: none" />
+    <img src="6.png" alt="Image 6" style="display: none" />
+    <img src="7.png" alt="Image 7" style="display: none" />
+    <img src="8.png" alt="Image 8" style="display: none" />
+    <img src="9.png" alt="Image 9" style="display: none" />
+    <img
+      src="10.png"
+      alt="Image 10"
+      style="display: none"
+    />
+    <img
+      src="11.png"
+      alt="Image 11"
+      style="display: none"
+    />
+  </body>
+</html>
